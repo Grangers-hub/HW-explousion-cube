@@ -538,6 +538,108 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &978652851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 978652855}
+  - component: {fileID: 978652854}
+  - component: {fileID: 978652853}
+  - component: {fileID: 978652852}
+  - component: {fileID: 978652857}
+  - component: {fileID: 978652856}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &978652852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c865e4d9033204e40955cee3ea6617d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Raycaster
+  _inputReader: {fileID: 978652853}
+--- !u!114 &978652853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261962b12552b9f4ebc8e6dcd805ef81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputReader
+--- !u!114 &978652854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2a9739c435a19d4a920362afb0cd2a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CubeClickHandler
+  _raycaster: {fileID: 978652852}
+  _spawner: {fileID: 978652856}
+  _exploader: {fileID: 978652857}
+--- !u!4 &978652855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.62854, y: 3.32417, z: -7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &978652856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7f80d634359895478cb7164befc9cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
+--- !u!114 &978652857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978652851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cad3354a555fdf4c98517155e986bd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Exploader
+  _explosionForce: 500
+  _explosionRadius: 2
 --- !u!1 &1369004693
 GameObject:
   m_ObjectHideFlags: 0
@@ -839,7 +941,6 @@ GameObject:
   - component: {fileID: 2135994141}
   - component: {fileID: 2135994140}
   - component: {fileID: 2135994139}
-  - component: {fileID: 2135994145}
   - component: {fileID: 2135994144}
   m_Layer: 0
   m_Name: Cube
@@ -977,26 +1078,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2135994138}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dddfd2a9f1a9a4d408308647558e8d35, type: 3}
+  m_Script: {fileID: 11500000, guid: f1c93ad6578acc64caaba21f08ff202c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CubeSplitter
-  _clicker: {fileID: 2135994145}
+  m_EditorClassIdentifier: Assembly-CSharp::Cube
   _splitChance: 100
-  _explosionForce: 500
-  _explosionRadius: 2
---- !u!114 &2135994145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2135994138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50617040ba8b3a64bb2302e34723d87d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CubeClicker
-  _interactButton: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1007,3 +1092,4 @@ SceneRoots:
   - {fileID: 1369004696}
   - {fileID: 2135994143}
   - {fileID: 1860592240}
+  - {fileID: 978652855}
