@@ -15,4 +15,25 @@ public class Exploader : MonoBehaviour
             clone.Explode(_explosionForce, epicenter, _explosionRadius);
         }
     }
+
+    public void ExplodeEnvironment(Cube dyingCube)
+    {
+        Vector3 epicenter = dyingCube.transform.position;
+
+        float scale = dyingCube.transform.localScale.x;
+        float multiplier = 1f / scale;
+
+        float finalForce = _explosionForce * multiplier;
+        float finalRadius = _explosionRadius * multiplier;
+
+        Collider[] hits = Physics.OverlapSphere(epicenter, finalRadius);
+
+        foreach (Collider hit in hits)
+        {
+            if (hit.TryGetComponent(out Cube nearbyCube))
+            {
+                nearbyCube.Explode(finalForce, epicenter, finalRadius);
+            }
+        }
+    }
 }

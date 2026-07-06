@@ -27,8 +27,11 @@ public class CubeClickHandler : MonoBehaviour
             if (roll <= cube.GetChance())
             {
                 List<Cube> newClones = _spawner.Spawn(cube);
-
                 _exploader.Explode(cube, newClones);
+            }
+            else
+            {
+                _exploader.ExplodeEnvironment(cube);
             }
 
             _spawner.DestroyCube(cube);
