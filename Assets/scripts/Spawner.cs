@@ -11,7 +11,9 @@ public class Spawner : MonoBehaviour
     public List<Cube> Spawn(Cube parentCube)
     {
         int clonesCount = Random.Range(2, 7);
-        int reductionStep = 2;
+
+        float scaleDivider = 2f;
+        float chanceDivider = 2f;
 
         List<Cube> clonesList = new List<Cube>();
 
@@ -19,9 +21,12 @@ public class Spawner : MonoBehaviour
         {
             Cube clone = Instantiate(parentCube);
 
-            clone.transform.localScale = parentCube.transform.localScale / reductionStep;
-            clone.GetComponent<Renderer>().material.color = Random.ColorHSV();
-            clone.SetChance(parentCube.GetChance() / reductionStep);
+            Vector3 newScale = parentCube.transform.localScale / scaleDivider;
+            float newChance = parentCube.GetChance() / chanceDivider;
+            Color newColor = Random.ColorHSV();
+
+            clone.Setup(newChance, newScale, newColor);
+
             clonesList.Add(clone);
         }
 

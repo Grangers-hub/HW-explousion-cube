@@ -1,15 +1,17 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 
 public class InputReader : MonoBehaviour
 {
-    public event Action Clicked;
+    private const int InteractButtonIndex = 0;
+
+    public event Action<Vector3> Clicked;
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(InteractButtonIndex))
         {
-            Clicked?.Invoke();
+            Clicked?.Invoke(Input.mousePosition);
         }
     }
 }

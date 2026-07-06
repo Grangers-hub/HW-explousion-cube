@@ -8,9 +8,11 @@ public class Exploader : MonoBehaviour
 
     public void Explode(Cube parentCube, List<Cube> clonesList)
     {
+        Vector3 epicenter = parentCube.transform.position;
+
         foreach (Cube clone in clonesList)
         {
-            clone.GetComponent<Rigidbody>().AddExplosionForce(_explosionForce, parentCube.transform.position, _explosionRadius);
+            clone.Explode(_explosionForce, epicenter, _explosionRadius);
         }
     }
 }
